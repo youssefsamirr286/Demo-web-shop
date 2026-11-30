@@ -84,3 +84,20 @@ def complete_billing_and_shipping(driver):
     WebDriverWait(driver, 10).until(
         EC.element_to_be_clickable((By.CSS_SELECTOR, "#opc-shipping_method input.shipping-method-next-step-button"))
     )
+
+
+def add_product_to_cart(driver, path):
+    driver.get(f"{BASE_URL.rstrip('/')}/{path.lstrip('/')}")
+    WebDriverWait(driver, 10).until(
+        EC.element_to_be_clickable((By.CSS_SELECTOR, "input.add-to-cart-button"))
+    ).click()
+    WebDriverWait(driver, 10).until(
+        EC.visibility_of_element_located((By.CSS_SELECTOR, ".bar-notification.success"))
+    )
+
+
+def go_to_cart(driver):
+    driver.get(f"{BASE_URL.rstrip('/')}/cart")
+    WebDriverWait(driver, 10).until(
+        EC.presence_of_element_located((By.CSS_SELECTOR, "table.cart"))
+    )

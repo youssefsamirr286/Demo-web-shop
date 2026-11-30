@@ -1,6 +1,6 @@
 # How to Test Each File Individually
 
-Below is every test file in `d:\Semester 7\SeleniumTest`, its expected test result (`PASS` or `FAIL`), and the exact command to run it on its own.
+The commands below run the test suite from the repository root. Negative tests are marked as expected failures in their test descriptions.
 
 ---
 
@@ -12,6 +12,20 @@ Below is every test file in `d:\Semester 7\SeleniumTest`, its expected test resu
 ---
 
 ## Individual Test Files
+
+### Shopping cart tests (TC-16–TC-20)
+- **What they test:** Update cart quantities, remove items, estimate shipping, reject an invalid coupon, and block checkout when terms are not accepted.
+- **Run with pytest:**
+  ```powershell
+  python -m pytest test_scenario4_cart.py -v
+  ```
+
+### Shipping method test (TC-23)
+- **What it tests:** Selects Next Day Air and verifies that checkout advances to Payment Method.
+- **Run with pytest:**
+  ```powershell
+  python -m pytest test_5_3_select_shipping_method.py -v
+  ```
 
 ### 1. `test_2_1_search_valid_keyword.py` (TC-06 — Expected: **PASS**)
 - **What it tests:** Enters `"Laptop"` in the search bar, clicks Search, and verifies matching products are displayed.
