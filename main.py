@@ -45,8 +45,13 @@ TEST_FILES = [
 
 
 def main() -> int:
-    """Execute all Selenium test cases via pytest."""
-    return pytest.main([*TEST_FILES, "-v", "--tb=short"])
+    """Execute all Selenium test cases via pytest and generate JUnit XML report."""
+    return pytest.main([
+        *TEST_FILES,
+        "-v",
+        "--tb=short",
+        "--junitxml=reports/junit_results.xml",
+    ])
 
 
 if __name__ == "__main__":

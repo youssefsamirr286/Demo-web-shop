@@ -60,3 +60,26 @@ Automated Selenium + pytest test suite for [https://demowebshop.tricentis.com/](
 | `test_5_3_confirm_order.py` | **5.3 (TC-23)** | **PASS** | Confirms order on final review step and verifies `/checkout/completed/` + Order Number. |
 | `test_5_4_missing_billing_fields.py` | **5.4 (TC-24)** | **FAIL** | Leaves City and Zip blank on Billing step and fails on required field errors. |
 | `test_5_5_invalid_credit_card.py` | **5.5 (TC-25)** | **FAIL** | Submits invalid Credit Card details and fails on validation error. |
+
+---
+
+## How to Run
+
+### 1. Run All 25 Selenium Tests + Generate JUnit XML Report
+```bash
+pip install -r requirements.txt
+python main.py
+```
+- Runs all 25 test cases (`1.1` – `5.5`) and outputs a JUnit XML report to `reports/junit_results.xml`.
+- To run a single test file individually, see `HOW_TO_TEST.md`.
+
+### 2. Run JMeter Load & Performance Test (`demowebshop_test.jmx`)
+1. Install **Java (JDK 8+)** and **Apache JMeter** (https://jmeter.apache.org/download_jmeter.cgi).
+2. Open `demowebshop_test.jmx` in JMeter UI (`jmeter -t demowebshop_test.jmx`):
+   - Expand **Users (100 Users x 2 Loops)** → click **Paste Full Link in Path Below**.
+   - Paste any target URL in **Path** (default: `https://demowebshop.tricentis.com/`).
+   - Click **Start (▶)** and view **Load & Performance Report** (`# Samples`, `Average`, `90%/95%/99% Line`, `Throughput`, `Error %`).
+3. Or run in non-GUI mode from terminal:
+   ```bash
+   jmeter -n -t demowebshop_test.jmx -l reports/jmeter_results.jtl -e -o reports/jmeter_html_report
+   ```

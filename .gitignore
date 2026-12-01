@@ -5,3 +5,8 @@ __pycache__/
 .idea/
 .dist/
 screenshots/
+reports/
+jmeter_report/
+*.jtl
+tools/
+jmeter.log
