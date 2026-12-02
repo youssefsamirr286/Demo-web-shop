@@ -15,9 +15,9 @@ try:
     register_link.click()
 
     # data
-    first_name = "youssef"
-    Last_name = "Alkashif"
-    password = "Gamil20/20"
+    first_name = 'youssef'
+    Last_name = 'Alkashif'
+    password = 'Gamil20/20'
     # Make a new email each run so registration never clashes with an old user
     email = f"youssef_{int(time.time())}@example.com"
 
@@ -46,13 +46,12 @@ try:
 
     # Click Continue and check we are back on the home page
     driver.find_element(By.CLASS_NAME, "register-continue-button").click()
-    assert driver.current_url.rstrip("/") == "https://demowebshop.tricentis.com"
+    assert driver.current_url.rstrip("/") == ("https://demowebshop.tricentis.com")
 
     # Check the logged-in email is shown in the header
     header_email = driver.find_element(By.CSS_SELECTOR, ".header-links .account").text
     assert header_email == email
     print("   PASSED ")
-
     # to logout
     driver.find_element(By.CLASS_NAME, "ico-logout").click()
 finally:
