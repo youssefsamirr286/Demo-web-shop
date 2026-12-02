@@ -1,45 +1,59 @@
-"""
-Test 1.1 (TC-01) | PASS | Register a new user
-Input / Action: Open Register page, fill valid user details with a unique email, and click Register.
-Expected Result: Registration completes, user is logged in, and header displays the registered email.
-"""
-
-import time
-import pytest
+from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from conftest import BASE_URL
+import time
 
+driver = webdriver.Firefox()
+driver.get("https://demowebshop.tricentis.com/")
+driver.maximize_window()
 
-def test_1_1_register_new_user(driver):
-    driver.get(BASE_URL)
-    driver.delete_all_cookies()
-    driver.get(BASE_URL)
+wait = WebDriverWait(driver, 10)
 
-    wait = WebDriverWait(driver, 10)
-    wait.until(EC.element_to_be_clickable((By.CLASS_NAME, "ico-register"))).click()
+try:
+    register_link = wait.until(EC.element_to_be_clickable((By.CLASS_NAME, "ico-register")))
+    register_link.click()
 
-    email = f"youssef_{int(time.time() * 1000)}@example.com"
-    driver.find_element(By.ID, "gender-male").click()
-    driver.find_element(By.ID, "FirstName").send_keys("youssef")
-    driver.find_element(By.ID, "LastName").send_keys("Alkashif")
-    driver.find_element(By.ID, "Email").send_keys(email)
-    driver.find_element(By.ID, "Password").send_keys("Gamil20/20")
-    driver.find_element(By.ID, "ConfirmPassword").send_keys("Gamil20/20")
-    driver.find_element(By.ID, "register-button").click()
+    # data
+    first_name = "youssef"
+    Last_name = "Alkashif"
+    password = "Gamil20/20"
+    # Make a new email each run so registration never clashes with an old user
+    email = f"youssef_{int(time.time())}@example.com"
 
-    message = wait.until(EC.visibility_of_element_located((By.CLASS_NAME, "result"))).text
-    assert "Your registration completed" in message, f"Unexpected message: {message}"
+    print("----- TC-01 : Register a new user -----")
 
+    # interaction
+    gender = driver.find_element(By.ID, "gender-male")
+    gender.click()
+    First_Name = driver.find_element(By.ID, "FirstName")
+    First_Name.send_keys(first_name)
+    Last_Name = driver.find_element(By.ID, "LastName")
+    Last_Name.send_keys(Last_name)
+    Email = driver.find_element(By.ID, "Email")
+    Email.send_keys(email)
+    password_field = driver.find_element(By.ID, "Password")
+    password_field.send_keys(password)
+    Confirm_password = driver.find_element(By.ID, "ConfirmPassword")
+    Confirm_password.send_keys(password)
+
+    Register_button = driver.find_element(By.ID, "register-button")
+    Register_button.click()
+
+    # Check the success message
+    message = driver.find_element(By.CLASS_NAME, "result").text
+    assert "Your registration completed" in message
+
+    # Click Continue and check we are back on the home page
     driver.find_element(By.CLASS_NAME, "register-continue-button").click()
-    assert driver.current_url.rstrip("/") == BASE_URL.rstrip("/")
+    assert driver.current_url.rstrip("/") == "https://demowebshop.tricentis.com"
 
+    # Check the logged-in email is shown in the header
     header_email = driver.find_element(By.CSS_SELECTOR, ".header-links .account").text
-    assert header_email == email, f"Expected header email {email}, got {header_email}"
+    assert header_email == email
+    print("   PASSED ")
 
+    # to logout
     driver.find_element(By.CLASS_NAME, "ico-logout").click()
-
-
-if __name__ == "__main__":
-    pytest.main([__file__, "-v", "--tb=short"])
+finally:
+    driver.quit()

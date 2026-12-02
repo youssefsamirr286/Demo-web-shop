@@ -1,13 +1,11 @@
 """
 Main test runner for Demo Web Shop Selenium Test Suite (Tests 1.1 – 5.5 / TC-01 – TC-25)
-Website: https://demowebshop.tricentis.com/
-
-Run this script directly (`python main.py`) to execute all 25 test files
-sequentially using the shared Chrome WebDriver session defined in conftest.py.
+Runs each standalone Selenium script sequentially (no pytest required).
 """
 
+import os
+import subprocess
 import sys
-import pytest
 
 
 TEST_FILES = [
@@ -45,13 +43,20 @@ TEST_FILES = [
 
 
 def main() -> int:
-    """Execute all Selenium test cases via pytest and generate JUnit XML report."""
-    return pytest.main([
-        *TEST_FILES,
-        "-v",
-        "--tb=short",
-        "--junitxml=reports/junit_results.xml",
-    ])
+    root_dir = os.path.dirname(os.path.abspath(__file__))
+    passed = 0
+    failed = 0
+
+    for test_file in TEST_FILES:
+        path = os.path.join(root_dir, test_file)
+        result = subprocess.run([sys.executable, "-u", path], cwd=root_dir)
+        if result.returncode == 0:
+            passed += 1
+        else:
+            failed += 1
+
+    print(f"\n===== SUMMARY: {passed} PASSED, {failed} FAILED (out of {len(TEST_FILES)}) =====")
+    return 1 if failed > 0 else 0
 
 
 if __name__ == "__main__":

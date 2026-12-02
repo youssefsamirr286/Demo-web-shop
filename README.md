@@ -1,6 +1,6 @@
 # Demo Web Shop — Selenium Automation Test Suite
 
-Automated Selenium + pytest test suite for [https://demowebshop.tricentis.com/](https://demowebshop.tricentis.com/), covering all 25 test cases across 5 scenarios (`1.1` – `5.5` / `TC-01` – `TC-25`). Each test case lives in its own standalone file and shares the Chrome WebDriver session and helpers in `conftest.py`.
+Automated Selenium test suite for [https://demowebshop.tricentis.com/](https://demowebshop.tricentis.com/), covering all 25 test cases across 5 scenarios (`1.1` – `5.5` / `TC-01` – `TC-25`). Each test case lives in its own standalone Python file using Firefox WebDriver (no `pytest` required).
 
 ---
 
@@ -8,8 +8,8 @@ Automated Selenium + pytest test suite for [https://demowebshop.tricentis.com/](
 
 | File | Description |
 | :--- | :--- |
-| `main.py` | **Main test runner.** Executes all 25 test files (`1.1` – `5.5`) sequentially via `pytest.main()`. |
-| `conftest.py` | **Shared configuration, WebDriver fixture & helpers.** Defines `BASE_URL`, a `session`-scoped Chrome `driver` fixture, and reusable cart/checkout helpers. |
+| `main.py` | **Main test runner.** Executes all 25 test files (`1.1` – `5.5`) sequentially and prints a pass/fail summary. |
+| `helpers.py` | **Shared helpers.** Defines `BASE_URL`, `create_driver()` (Firefox), and reusable cart/checkout helpers. |
 | `HOW_TO_TEST.md` | **Individual test guide.** Exact commands to run each of the 25 test files individually. |
 
 ---
@@ -65,12 +65,12 @@ Automated Selenium + pytest test suite for [https://demowebshop.tricentis.com/](
 
 ## How to Run
 
-### 1. Run All 25 Selenium Tests + Generate JUnit XML Report
+### 1. Run All 25 Selenium Tests
 ```bash
 pip install -r requirements.txt
 python main.py
 ```
-- Runs all 25 test cases (`1.1` – `5.5`) and outputs a JUnit XML report to `reports/junit_results.xml`.
+- Runs all 25 test cases (`1.1` – `5.5`) sequentially and prints `PASSED` / `FAILED` for each test case plus a final summary.
 - To run a single test file individually, see `HOW_TO_TEST.md`.
 
 ### 2. Run JMeter Load & Performance Test (`demowebshop_test.jmx`)

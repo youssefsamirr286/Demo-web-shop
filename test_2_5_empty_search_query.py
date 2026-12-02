@@ -1,47 +1,36 @@
-"""
-Test 2.5 (TC-10) | NEG/FAIL | Submit empty search query
-Input / Action: Leave search box blank and click Search.
-Expected Behavior: Triggers browser/JS alert "Please enter some search keyword"
-                   and blocks search.
-Test Outcome: Intentionally FAILS in pytest because the empty search is blocked by JS alert.
-"""
-
-import pytest
+import sys
+from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException
-from conftest import BASE_URL
 
+driver = webdriver.Firefox()
+driver.get("https://demowebshop.tricentis.com/")
+driver.maximize_window()
 
-def test_2_5_empty_search_triggers_alert(driver):
-    driver.get(BASE_URL)
+wait = WebDriverWait(driver, 5)
+exit_code = 0
 
-    # Clear the search box to make sure it is empty
+try:
+    print("----- TC-10 : Submit empty search query -----")
+
     search_box = driver.find_element(By.ID, "small-searchterms")
     search_box.clear()
 
-    # Click the Search button with empty input
-    search_button = driver.find_element(By.CSS_SELECTOR, "input.button-1.search-box-button")
-    search_button.click()
+    driver.find_element(By.CSS_SELECTOR, "input.button-1.search-box-button").click()
 
-    # Check if the JS alert blocked the search, dismiss it, and fail the test
     try:
-        WebDriverWait(driver, 5).until(EC.alert_is_present())
+        wait.until(EC.alert_is_present())
         alert = driver.switch_to.alert
         alert_text = alert.text
         alert.accept()
-        pytest.fail(
-            f"TC-10 NEG/FAIL: Empty search was blocked by JS alert: '{alert_text}'"
-        )
+        print(f"   FAILED - Empty search blocked by JS alert: '{alert_text}'")
+        exit_code = 1
     except TimeoutException:
-        pass
+        assert "/search" in driver.current_url
+        print("   PASSED ")
+finally:
+    driver.quit()
 
-    # If no alert appeared, verify navigation to /search
-    assert "/search" in driver.current_url, (
-        f"TC-10 NEG/FAIL: Search did not navigate to /search (current URL: {driver.current_url})"
-    )
-
-
-if __name__ == "__main__":
-    pytest.main([__file__, "-v", "--tb=short"])
+sys.exit(exit_code)

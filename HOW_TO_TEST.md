@@ -1,11 +1,11 @@
 # How to Test Each File Individually
 
-Run all 25 tests together:
+Run all 25 tests together (no `pytest` required):
 ```powershell
 & "d:\Semester 7\SeleniumTest\.venv\Scripts\python.exe" "d:\Semester 7\SeleniumTest\main.py"
 ```
 
-Or run any single test file directly with Python (or `pytest <filename> -v`):
+Or run any single test file directly with Python:
 
 | Test | File | Expected | Command |
 | :--- | :--- | :--- | :--- |

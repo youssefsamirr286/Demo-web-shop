@@ -1,54 +1,33 @@
 """
-Shared pytest configuration, WebDriver fixture, and checkout helpers.
-Website: https://demowebshop.tricentis.com/
+Shared helpers for Demo Web Shop Selenium scripts (plain Selenium, no pytest).
 """
 
 import time
-import pytest
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium.webdriver.chrome.service import Service
-from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.ui import WebDriverWait, Select
 from selenium.webdriver.support import expected_conditions as EC
-from webdriver_manager.chrome import ChromeDriverManager
 
 
 BASE_URL = "https://demowebshop.tricentis.com/"
 
 
-@pytest.fixture(scope="session")
-def driver():
-    """Set up and tear down a single Chrome WebDriver session for all tests."""
-    chrome_options = Options()
-    # Uncomment the next line to run headless (no browser window)
-    # chrome_options.add_argument("--headless")
-    chrome_options.add_argument("--start-maximized")
-    chrome_options.add_argument("--disable-extensions")
-    chrome_options.add_argument("--disable-gpu")
-
-    service = Service(ChromeDriverManager().install())
-    driver = webdriver.Chrome(service=service, options=chrome_options)
+def create_driver():
+    """Launch Firefox WebDriver, maximize window, and set implicit wait."""
+    driver = webdriver.Firefox()
+    driver.maximize_window()
     driver.implicitly_wait(10)
-
-    yield driver
-
-    driver.quit()
+    return driver
 
 
 def start_guest_checkout(driver):
-    """Start a clean guest session, add a product to cart, and reach One Page Checkout."""
-    driver.get(BASE_URL)
-    driver.delete_all_cookies()
-
-    # Add 14.1-inch Laptop to cart
+    """Add 14.1-inch Laptop to cart, accept terms, and reach One Page Checkout as guest."""
     driver.get(BASE_URL + "141-inch-laptop")
     driver.find_element(By.ID, "add-to-cart-button-31").click()
     WebDriverWait(driver, 10).until(
         EC.text_to_be_present_in_element((By.CSS_SELECTOR, ".cart-qty"), "(1)")
     )
 
-    # Go to shopping cart, accept terms, and proceed as guest
     driver.get(BASE_URL + "cart")
     driver.find_element(By.ID, "termsofservice").click()
     driver.find_element(By.ID, "checkout").click()
@@ -63,7 +42,7 @@ def start_guest_checkout(driver):
 
 
 def complete_billing_and_shipping(driver):
-    """Fill required Billing Address fields and advance through Shipping to Payment Method."""
+    """Fill required Billing Address fields and advance through Shipping to Shipping Method."""
     driver.find_element(By.ID, "BillingNewAddress_FirstName").send_keys("Test")
     driver.find_element(By.ID, "BillingNewAddress_LastName").send_keys("User")
     driver.find_element(By.ID, "BillingNewAddress_Email").send_keys("testuser@example.com")
@@ -75,12 +54,10 @@ def complete_billing_and_shipping(driver):
     driver.find_element(By.ID, "BillingNewAddress_PhoneNumber").send_keys("1234567890")
     driver.find_element(By.CSS_SELECTOR, "#opc-billing input.new-address-next-step-button").click()
 
-    # Shipping Address step
     WebDriverWait(driver, 10).until(
         EC.element_to_be_clickable((By.CSS_SELECTOR, "#opc-shipping input.new-address-next-step-button"))
     ).click()
 
-    # Wait for Shipping Method step
     WebDriverWait(driver, 10).until(
         EC.element_to_be_clickable((By.CSS_SELECTOR, "#opc-shipping_method input.shipping-method-next-step-button"))
     )
