@@ -31,8 +31,8 @@ Automated Selenium test suite for [https://demowebshop.tricentis.com/](https://d
 | `test_2_1_search_valid_keyword.py` | **2.1 (TC-06)** | **PASS** | Searches `"Laptop"` and verifies matching products appear. |
 | `test_2_2_advanced_search_price_range.py` | **2.2 (TC-07)** | **PASS** | Advanced search `"Computer"` with price range `500`–`1500`. |
 | `test_2_3_sort_by_price.py` | **2.3 (TC-08)** | **PASS** | Sorts `/books` by `Price: Low to High` and verifies ascending prices. |
-| `test_2_4_search_nonexistent_keyword.py` | **2.4 (TC-09)** | **FAIL** | Searches `"xyz123nonexistent"` and fails when 0 items are returned. |
-| `test_2_5_empty_search_query.py` | **2.5 (TC-10)** | **FAIL** | Submits blank search and fails when JS alert blocks search. |
+| `test_2_4_search_min_length.py` | **2.4 (TC-09)** | **FAIL** | Searches `"ab"` (< 3 chars) and fails on `"Search term minimum length is 3 characters"`. |
+| `test_2_5_invalid_price_range.py` | **2.5 (TC-10)** | **FAIL** | Advanced search `"Computer"` with `Price From 2000 > Price To 100` and fails with 0 results. |
 
 ### Scenario 3 — Product Configuration & Wishlist (`TC-11` – `TC-15`)
 | File | Test ID | Expected | Description |

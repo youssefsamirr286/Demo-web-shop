@@ -19,8 +19,8 @@ TEST_FILES = [
     "test_2_1_search_valid_keyword.py",
     "test_2_2_advanced_search_price_range.py",
     "test_2_3_sort_by_price.py",
-    "test_2_4_search_nonexistent_keyword.py",
-    "test_2_5_empty_search_query.py",
+    "test_2_4_search_min_length.py",
+    "test_2_5_invalid_price_range.py",
     # Scenario 3: Product Configuration & Wishlist (TC-11 – TC-15)
     "test_3_1_add_laptop_to_cart.py",
     "test_3_2_build_your_own_computer.py",

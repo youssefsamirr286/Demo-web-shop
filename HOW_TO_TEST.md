@@ -17,8 +17,8 @@ Or run any single test file directly with Python:
 | **2.1 (TC-06)** | `test_2_1_search_valid_keyword.py` | **PASS** | `& "d:\Semester 7\SeleniumTest\.venv\Scripts\python.exe" "d:\Semester 7\SeleniumTest\test_2_1_search_valid_keyword.py"` |
 | **2.2 (TC-07)** | `test_2_2_advanced_search_price_range.py` | **PASS** | `& "d:\Semester 7\SeleniumTest\.venv\Scripts\python.exe" "d:\Semester 7\SeleniumTest\test_2_2_advanced_search_price_range.py"` |
 | **2.3 (TC-08)** | `test_2_3_sort_by_price.py` | **PASS** | `& "d:\Semester 7\SeleniumTest\.venv\Scripts\python.exe" "d:\Semester 7\SeleniumTest\test_2_3_sort_by_price.py"` |
-| **2.4 (TC-09)** | `test_2_4_search_nonexistent_keyword.py` | **FAIL** | `& "d:\Semester 7\SeleniumTest\.venv\Scripts\python.exe" "d:\Semester 7\SeleniumTest\test_2_4_search_nonexistent_keyword.py"` |
-| **2.5 (TC-10)** | `test_2_5_empty_search_query.py` | **FAIL** | `& "d:\Semester 7\SeleniumTest\.venv\Scripts\python.exe" "d:\Semester 7\SeleniumTest\test_2_5_empty_search_query.py"` |
+| **2.4 (TC-09)** | `test_2_4_search_min_length.py` | **FAIL** | `& "d:\Semester 7\SeleniumTest\.venv\Scripts\python.exe" "d:\Semester 7\SeleniumTest\test_2_4_search_min_length.py"` |
+| **2.5 (TC-10)** | `test_2_5_invalid_price_range.py` | **FAIL** | `& "d:\Semester 7\SeleniumTest\.venv\Scripts\python.exe" "d:\Semester 7\SeleniumTest\test_2_5_invalid_price_range.py"` |
 | **3.1 (TC-11)** | `test_3_1_add_laptop_to_cart.py` | **PASS** | `& "d:\Semester 7\SeleniumTest\.venv\Scripts\python.exe" "d:\Semester 7\SeleniumTest\test_3_1_add_laptop_to_cart.py"` |
 | **3.2 (TC-12)** | `test_3_2_build_your_own_computer.py` | **PASS** | `& "d:\Semester 7\SeleniumTest\.venv\Scripts\python.exe" "d:\Semester 7\SeleniumTest\test_3_2_build_your_own_computer.py"` |
 | **3.3 (TC-13)** | `test_3_3_add_to_wishlist.py` | **PASS** | `& "d:\Semester 7\SeleniumTest\.venv\Scripts\python.exe" "d:\Semester 7\SeleniumTest\test_3_3_add_to_wishlist.py"` |
